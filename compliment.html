@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Compliment Generator</title>
+<link rel="stylesheet" href="./CSS/compliment.css">
+
+<style>
+    body { 
+      margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;
+     }
+    input { padding: 6px; font-size: 16px; width: 120px; }
+    button { padding: 8px 14px; font-size: 16px; margin-left: 10px; }
+    #output p { font-size: 24px; margin: 5px 0; }
+    .container {
+      margin: 0 auto;
+      text-align: center;
+    }
+</style>
+</head>
+<body>
+<div class="contaier">
+<h2 class="g1">Compliment Generator</h2>
+
+<label>
+  <p class="p1">How many compliments?</p>
+  <input class="i1" type="number" id="count" value="10" min="1">
+</label>
+
+<button class="b1" onclick="generate()">Generate</button>
+
+<div class="d1" id="output"></div>
+</div>
+<script>
+let colors = [
+  "red","blue","yellow","green","black","pink",
+  "orange","aqua","brown","violet","purple","chocolate"
+];
+
+let animals = [
+  "pig","cow","cat","dog","goat","sheep","horse","frog",
+  "lion","tiger","fox","wolf","bear","monkey","kangaroo",
+  "rabbit","elephant","zebra","dolphin","whale","giraffe","panda"
+];
+
+let compliments = [
+  "smart","creative","strong","brave","helpful","clever",
+  "skilled","focused","talented","reliable","calm","sharp",
+  "bright","kind","honest","patient","curious","polite",
+  "confident","ambitious"
+];
+
+function generate() {
+    let number = Number(document.getElementById("count").value);
+    let output = document.getElementById("output");
+    output.innerHTML = "";
+
+    if (isNaN(number) || number <= 0) {
+        output.textContent = "❌ Enter a valid number!";
+        return;
+    }
+
+    for (let i = 1; i <= number; i++) {
+        let colorIndex = Math.floor(Math.random() * colors.length);
+        let animalIndex = Math.floor(Math.random() * animals.length);
+        let complimentIndex = Math.floor(Math.random() * compliments.length);
+
+        let p = document.createElement("p");
+        p.style.color = colors[colorIndex];
+        p.textContent = `${animals[animalIndex]} is ${compliments[complimentIndex]}`;
+
+        output.appendChild(p);
+    }
+}
+</script>
+
+</body>
+</html>

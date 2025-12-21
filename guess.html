@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Вгадай число</title>
+<style>
+    body { font-family: Arial; margin: 40px; }
+    input { padding: 6px; font-size: 16px; width: 120px; }
+    button { padding: 8px 14px; font-size: 16px; background-color: orange; }
+    #log { margin-top: 20px; font-size: 18px; }
+    #result { margin-top: 20px; font-size: 22px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Гра «Вгадай число»</h2>
+
+<label>
+  Загадане число:
+  <input type="number" id="secret" min="0" max="100">
+</label>
+<button onclick="startGame()">Почати гру</button>
+
+<hr>
+
+<label>
+  Ваш варіант:
+  <input type="number" id="guessInput" min="0" max="100" disabled>
+</label>
+<button id="guessBtn" onclick="makeGuess()" disabled>Спробувати</button>
+
+<div id="log"></div>
+<div id="result"></div>
+
+<script>
+let secret;
+let count = 0;
+let gameStarted = false;
+
+function startGame() {
+    secret = Number(document.getElementById("secret").value);
+    
+    if (isNaN(secret) || secret < 0 || secret > 100) {
+        alert("Введіть число від 0 до 100!");
+        return;
+    }
+
+    count = 0;
+    gameStarted = true;
+
+    // 🔥 ПРИХОВАННЯ ЗАГАДАНОГО ЧИСЛА
+    hideSecretNumber();
+
+    document.getElementById("guessInput").disabled = false;
+    document.getElementById("guessBtn").disabled = false;
+
+    document.getElementById("log").innerHTML = "";
+    document.getElementById("result").innerHTML = "";
+
+    alert("Гру розпочато!");
+}
+
+// 🔥 ФУНКЦІЯ ЯКА ХОВАЄ ЧИСЛО
+function hideSecretNumber() {
+    const field = document.getElementById("secret");
+    field.value = "";        // очищаємо
+    field.disabled = true;   // блокуємо щоб не підглянути 🙂
+}
+
+function makeGuess() {
+    if (!gameStarted) return;
+
+    let guess = Number(document.getElementById("guessInput").value);
+    count++;
+
+    if (isNaN(guess)) {
+        alert("Будь ласка, введіть число!");
+        return;
+    }
+
+    if (guess > secret) {
+        document.getElementById("log").innerHTML += "<div>Спроба " + count + ": загадане число <b>менше</b></div>";
+    } else if (guess < secret) {
+        document.getElementById("log").innerHTML += "<div>Спроба " + count + ": загадане число <b>більше</b></div>";
+    } else {
+        document.getElementById("result").innerHTML =
+            "🎉 Вітаю! Ви вгадали число за " + count + " кроків!";
+        
+        document.getElementById("guessInput").disabled = true;
+        document.getElementById("guessBtn").disabled = true;
+        gameStarted = false;
+    }
+}
+</script>
+
+</body>
+</html>

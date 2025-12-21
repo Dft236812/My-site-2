@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="./CSS/mark.css">
+<title>Mark checker</title>
+<style>
+    body {
+    margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;
+     }
+    label { font-size: 18px; }
+    input { padding: 5px; font-size: 16px; width: 80px; }
+    button { padding: 8px 14px; font-size: 16px; }
+    #result { margin-top: 20px; font-size: 20px; font-weight: bold;}
+    .continer{
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<h2 class="g1">Enter mark</h2>
+
+<label>
+    <input class="i1" type="number" id="mark" min="1" max="12">
+</label>
+<button class="b1" onclick="checkMark()">Check</button>
+
+<div id="result"></div>
+<div>
+<script>
+function checkMark() {
+    let mark = +document.getElementById("mark").value;
+    let message = "";
+
+    switch (mark) {
+        case 1:
+        case 2:
+        case 3:
+            message = "Bad";
+            break;
+        case 4:
+        case 5:
+        case 6:
+            message = "Not very good";
+            break;
+        case 7:
+        case 8:
+        case 9:
+            message = "Good";
+            break;
+        case 10:
+        case 11:
+        case 12:
+            message = "Excellent";
+            break;
+        default:
+            message = "Enter number in range 1 to 12!";
+    }
+
+    document.getElementById("result").textContent = message;
+}
+</script>
+
+</body>
+</html>

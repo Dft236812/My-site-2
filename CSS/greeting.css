@@ -1,0 +1,30 @@
+body {
+margin: 0;
+height: 80vh;
+display: flex;
+justify-content: center; /* по горизонталі */
+align-items: center;     /* по вертикалі */
+font-family: Arial;
+}
+
+.container {
+margin: 0 auto;
+text-align: center;
+}
+
+.i1 {
+width: 200px;
+height: 30px;
+font-size: 22px;
+}
+
+.b1 {
+width: 100px;
+height: 35px;
+background-color: orange;
+font-size: 18px;
+}
+
+#output {
+font-size: 22px;
+}

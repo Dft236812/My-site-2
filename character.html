@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Quiz</title>
+<link rel="stylesheet" href="./CSS/character.css">
+
+<style>
+    body {
+     margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;
+     }
+    input { padding: 6px; font-size: 16px; width: 250px; }
+    button { padding: 8px 14px; font-size: 16px; margin-left: 10px; }
+    #result { margin-top: 20px; font-size: 22px; font-weight: bold; }
+    .container {
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<div class="contaniner">
+<h2 class="g1">Who created JavaScript?</h2>
+
+<input class="i1" type="text" id="answer" placeholder="Enter your answer">
+<button class="b1" onclick="checkAnswer()">Check</button>
+
+<div id="result"></div>
+</div>
+<script>
+function checkAnswer() {
+    let reply = document.getElementById("answer").value.trim();
+    let character = "Brendan Eich";
+    let result = document.getElementById("result");
+
+    if (reply.toLowerCase() === character.toLowerCase()) {
+        result.textContent = "✅ True";
+    } else {
+        result.textContent = "❌ False";
+    }
+}
+</script>
+
+</body>
+</html>

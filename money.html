@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>ATM</title>
+<link rel="stylesheet" href="./CSS/money.css">
+
+<style>
+    body { 
+    margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial; 
+    }
+    input { padding: 6px; font-size: 16px; width: 140px; }
+    button { padding: 8px 14px; font-size: 16px; margin-left: 10px; }
+    #result { margin-top: 20px; font-size: 20px; font-weight: bold; }
+    .container {
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<h2 class="g1">Банкомат</h2>
+
+<input class="i1" type="number" id="money" placeholder="Сума (грн)">
+<button class="b1" onclick="withdraw()">Зняти</button>
+
+<div id="result"></div>
+</div>
+<script>
+function withdraw() {
+    let money = Number(document.getElementById("money").value);
+    let result = document.getElementById("result");
+
+    if (isNaN(money)) {
+        result.textContent = "❌ Введіть коректну суму!";
+        return;
+    }
+
+    if (money < 50 || money > 3000) {
+        result.textContent =
+          "❌ На жаль, Ви можете зняти гроші на суму від 50 грн до 3000 грн.";
+    } 
+    else if (money % 50 === 0) {
+        result.textContent =
+          "✅ Заберіть свої гроші в сумі " + money + " грн";
+    } 
+    else {
+        result.textContent =
+          "❌ Сума повинна бути кратна 50!";
+    }
+}
+</script>
+
+</body>
+</html>

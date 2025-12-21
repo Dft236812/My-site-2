@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="./CSS/chemestry.css">
+<title>Chemestry book</title>
+<style>
+    body {
+    margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;
+    }
+    label { font-size: 18px; }
+    input { padding: 6px; font-size: 16px; width: 120px; text-transform: capitalize; }
+    button { padding: 8px 14px; font-size: 16px; margin-left: 10px; }
+    #result { margin-top: 20px; font-size: 22px; font-weight: bold;}
+    .container{
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="container"> 
+<h2 class="g1">Enter name of chemestry element</h2>
+
+<label>
+    <input class="i1" type="text" id="element" maxlength="2">
+</label>
+<button class="b1" onclick="checkElement()">Check</button>
+
+<div id="result"></div>
+</div>
+<script>
+function checkElement() {
+    let element = document.getElementById("element").value.trim();
+
+    let nonmetals = [
+        'H','He','C','N','O','F','Ne','P','S','Cl','Ar','Se','Br','Kr','I','Xe','Rn','Og',
+        'B','Si','As','Te'
+    ];
+
+    let metals = [
+        'Ge','Sb','Po','Li','Be','Na','Mg','Al','K','Ca','Sc','Ti','V','Cr','Mn','Fe','Co','Ni',
+        'Cu','Zn','Ga','Rb','Sr','Y','Zr','Nb','Mo','Tc','Ru','Rh','Pd','Ag','Cd','In','Sn',
+        'Cs','Ba','La','Ce','Pr','Nd','Pm','Sm','Eu','Gd','Tb','Dy','Ho','Er','Tm','Yb','Lu',
+        'Hf','Ta','W','Re','Os','Ir','Pt','Au','Hg','Tl','Pb','Bi','Fr','Ra','Ac','Th','Pa','U',
+        'Np','Pu','Am','Cm','Bk','Cf','Es','Fm','Md','No','Lr','Rf','Db','Sg','Bh','Hs','Mt',
+        'Ds','Rg','Cn','Nh','Fl','Mc','Lv','Ts'
+    ];
+
+    let result = document.getElementById("result");
+
+    if (nonmetals.includes(element)) {
+        result.textContent = "Nonmetal";
+    } else if (metals.includes(element)) {
+        result.textContent = "Metal";
+    } else {
+        result.textContent = "Unknown element symbol!";
+    }
+}
+</script>
+
+</body>
+</html>

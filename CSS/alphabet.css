@@ -1,0 +1,18 @@
+.g1 {
+position: relative;
+left: 750px;
+top: 200px;
+}
+
+.i1 {
+position: relative;
+left: 870px;
+top: 220px;
+}
+
+.b1 {
+background-color: orange;    
+position: relative;
+left: 880px;
+top: 220px;
+}

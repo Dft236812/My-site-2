@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Text Checker</title>
+<link rel="stylesheet" href="./CSS/check.css">
+<style>
+    body { 
+    margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial; 
+     }
+    textarea {
+        width: 300px;
+        height: 100px;
+        font-size: 16px;
+        padding: 6px;
+    }
+    button {
+        padding: 8px 14px;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+    #result {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .container {
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<h2 class="g1">Enter text</h2>
+
+<textarea class="t1" id="textInput" placeholder="Enter your text here..."></textarea>
+<br>
+<button class="b1" onclick="checkText()">Check</button>
+
+<div id="result"></div>
+</div>
+<script>
+function checkText() {
+    let text = document.getElementById("textInput").value.toLowerCase();
+    let result = document.getElementById("result");
+
+    // слова для пошуку (також у нижньому регістрі)
+    let forbiddenWords = ["free", "sales"];
+
+    let found = false;
+
+    for (let word of forbiddenWords) {
+        if (text.includes(word)) {
+            found = true;
+            break;
+        }
+    }
+
+    if (found) {
+        result.textContent = "✅ true";
+    } else {
+        result.textContent = "❌ false";
+    }
+}
+</script>
+
+</body>
+</html>

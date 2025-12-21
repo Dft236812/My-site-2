@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Range canculator</title>
+<link rel="stylesheet" href="./CSS/range.css">
+
+<style>
+    body {
+    margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;
+    }
+    input { padding: 6px; font-size: 16px; width: 120px; }
+    button { padding: 8px 14px; font-size: 16px; }
+    #result { margin-top: 20px; font-size: 22px; font-weight: bold; }
+      .container {
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<h2 class="g1">Обчислення суми чисел</h2>
+
+<input class="i1" type="number" id="start" placeholder="Початок">
+<input class="i2" type="number" id="end" placeholder="Кінець">
+<br>
+<button class="b1" onclick="calculateSum()">Обчислити</button>
+
+<div id="result"></div>
+</div>
+<script>
+function calculateSum() {
+    let start = Number(document.getElementById("start").value);
+    let end = Number(document.getElementById("end").value);
+    let result = document.getElementById("result");
+
+    if (isNaN(start) || isNaN(end)) {
+        result.textContent = "❌ Введіть коректні числа!";
+        return;
+    }
+
+    if (start > end) {
+        [start, end] = [end, start]; // міняємо місцями
+    }
+
+    let sum = 0;
+    for (let i = start; i <= end; i++) {
+        sum += i;
+    }
+
+    result.textContent =
+        "Сума чисел у діапазоні дорівнює " + sum;
+}
+</script>
+
+</body>
+</html>

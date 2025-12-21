@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Square painter</title>
+<link rel="stylesheet" href="./CSS/square.css">
+
+<style>
+    body { 
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;
+     }
+     .container {
+        margin: 0 auto;
+        text-align: center;
+     }
+    canvas { border: 1px solid black; }
+    input { padding: 6px; font-size: 16px; width: 120px; }
+    button { padding: 6px 12px; font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2 class="g1">Малювання випадкових квадратів</h2>
+
+<input class="i1" type="number" id="count" value="100">
+<button class="b1" onclick="drawSquares()">Намалювати</button>
+
+<br><br>
+
+<canvas id="myCanvas" width="1000" height="800"></canvas>
+<div>
+<script>
+let canvas = document.getElementById("myCanvas");
+let ctx = canvas.getContext("2d");
+
+ctx.lineWidth = 10;
+
+function drawSquares() {
+    let number = Number(document.getElementById("count").value);
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < number; i++) {
+
+        let r = Math.floor(Math.random() * 256);
+        let g = Math.floor(Math.random() * 256);
+        let b = Math.floor(Math.random() * 256);
+
+        let r1 = Math.floor(Math.random() * 256);
+        let g1 = Math.floor(Math.random() * 256);
+        let b1 = Math.floor(Math.random() * 256);
+
+        ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+        ctx.strokeStyle = `rgb(${r1}, ${g1}, ${b1})`;
+
+        let size = 10 + Math.round(Math.random() * 100);
+        let x = Math.round(Math.random() * (canvas.width - size));
+        let y = Math.round(Math.random() * (canvas.height - size));
+
+        ctx.fillRect(x, y, size, size);
+        ctx.strokeRect(x, y, size, size);
+    }
+}
+</script>
+
+</body>
+</html>

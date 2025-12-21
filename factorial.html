@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Factorial</title>
+<link rel="stylesheet" href="./CSS/factorial.css">
+<style>
+    body {
+        margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;
+     }
+    input { padding: 6px; font-size: 16px; width: 120px; }
+    button { padding: 8px 14px; font-size: 16px; }
+    #result { margin-top: 20px; font-size: 22px; font-weight: bold; }
+    .container {
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<h2 class="g1">Обчислення факторіалу</h2>
+
+<input class="i1" type="number" id="number" placeholder="Введіть число" min="0">
+<button class="b1" onclick="calculate()">Обчислити</button>
+
+<div id="result"></div>
+</div>
+<script>
+function calculate() {
+    let n = Number(document.getElementById("number").value);
+    let result = document.getElementById("result");
+
+    if (isNaN(n) || n < 0) {
+        result.textContent = "❌ Введіть невід’ємне число!";
+        return;
+    }
+
+    let factorial = 1;
+    for (let i = 1; i <= n; i++) {
+        factorial *= i;
+    }
+
+    result.textContent =
+        "Факторіал числа " + n + " дорівнює " + factorial;
+}
+</script>
+
+</body>
+</html>

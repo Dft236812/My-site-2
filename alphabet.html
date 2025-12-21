@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Alphabet Position</title>
+<link rel="stylesheet" href="./CSS/alphabet.css">
+
+<style>
+    body { font-family: Arial; margin: 40px; }
+    input { padding: 6px; font-size: 16px; width: 60px; text-align: center; }
+    button { padding: 8px 14px; font-size: 16px; margin-left: 10px; }
+    #result { margin-top: 20px; font-size: 22px; font-weight: bold; position: relative; left: 810px; top: 230px; }
+</style>
+</head>
+<body>
+
+<h2 class="g1">Позиція букви в англійському алфавіті</h2>
+
+<input class="i1" type="text" id="letter" maxlength="1" placeholder="a-z">
+<button class="b1" onclick="checkLetter()">Перевірити</button>
+
+<div id="result"></div>
+
+<script>
+const alphabet = "abcdefghijklmnopqrstuvwxyz".split("");
+
+function checkLetter() {
+    const input = document.getElementById("letter").value.toLowerCase();
+    let result = document.getElementById("result");
+
+    let position = -1;
+
+    for (let i = 0; i < alphabet.length; i++) {
+        if (alphabet[i] === input) {
+            position = i + 1; // рахуємо з 1
+            break;
+        }
+    }
+
+    if (position !== -1) {
+        result.textContent = `Номер букви "${input}" у алфавіті: ${position}`;
+    } else {
+        result.textContent = "❌ Ви ввели некоректну букву!";
+    }
+}
+</script>
+
+</body>
+</html>

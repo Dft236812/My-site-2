@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Greeting</title>
+<link rel="stylesheet" href="./CSS/greeting.css">
+
+</head>
+<body>
+<div class="container">
+<h1 class="g1">Привітання</h1>
+
+<input class="i1" type="number" id="count" placeholder="Кількість разів">
+<button class="b1" onclick="greet()">Показати</button>
+
+<div id="output"></div>
+</div>
+<script>
+function greet() {
+    let count = Number(document.getElementById("count").value);
+    let output = document.getElementById("output");
+    output.innerHTML = "";
+
+    if (isNaN(count) || count <= 0) {
+        output.textContent = "Введіть коректне число!";
+        return;
+    }
+
+    for (let i = 1; i <= count; i++) {
+        output.innerHTML += "<p>Слава Україні!</p>";
+    }
+}
+</script>
+
+</body>
+</html>

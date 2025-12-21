@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="./CSS/age.css">
+<title>Age Check</title>
+
+<style>
+    body {
+    margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;  
+    }
+    input { padding: 6px; font-size: 16px; width: 80px; margin-right: 10px; }
+    button { padding: 8px 16px; font-size: 16px; }
+    #result { margin-top: 20px; font-size: 20px; font-weight: bold;}
+    .container {
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2 class="g1">Enter your age</h2>
+
+<input class="i1" type="number" id="ageInput" min="0" max="120">
+<button class="b1" onclick="checkAge()">Check</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function checkAge() {
+    let age = Number(document.getElementById("ageInput").value);
+    let result = document.getElementById("result");
+
+    if (isNaN(age)) {
+        result.textContent = "❌ Please enter a valid number!";
+        return;
+    }
+
+    if (age < 18 || age > 100) {
+        result.textContent = "❌ Sorry, only people aged 18 to 100 can enter.";
+    } else {
+        result.textContent = "✅ Welcome!";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>HTML Codes Viewer</title>
+<link rel="stylesheet" href="./CSS/symbols.css">
+
+<style>
+    body { font-family: Arial; margin: 40px; }
+    input { padding: 6px; font-size: 16px; width: 120px; }
+    button { padding: 8px 14px; font-size: 16px; }
+    #output span {
+        display: inline-block;
+        width: 40px;
+        font-size: 20px;
+        text-align: center;
+        margin: 5px;
+        border: 1px solid #ccc;
+    }
+</style>
+</head>
+<body>
+
+<h2>Вивід символів за HTML-кодами</h2>
+
+<input type="number" id="min" placeholder="Min code">
+<input type="number" id="max" placeholder="Max code">
+<br><br>
+<button class="b1" onclick="showSymbols()">Показати</button>
+
+<div id="output"></div>
+
+<script>
+function showSymbols() {
+    let a = Number(document.getElementById("min").value);
+    let b = Number(document.getElementById("max").value);
+    let output = document.getElementById("output");
+
+    output.innerHTML = "";
+
+    if (isNaN(a) || isNaN(b)) {
+        output.textContent = "❌ Введіть коректні числа!";
+        return;
+    }
+
+    if (a > b) {
+        [a, b] = [b, a]; // міняємо місцями
+    }
+
+    for (let i = a; i <= b; i++) {
+        let span = document.createElement("span");
+        span.innerHTML = `&#${i};`;
+        span.title = `Code: ${i};`;
+        output.appendChild(span);
+    }
+}
+</script>
+
+</body>
+</html>

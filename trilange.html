@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Triangle Calculator</title>
+<link rel="stylesheet" href="./CSS/trilange.css">
+
+<style>
+    body {
+    margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;
+   } 
+    input { padding: 6px; font-size: 16px; width: 100px; margin: 5px; }
+    button { padding: 8px 14px; font-size: 16px; }
+    #result { margin-top: 20px; font-size: 20px; font-weight: bold;  }
+    .container{
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+<h2 class="g1">Triangle calculator</h2>
+
+<input class="i1" type="number" id="a" placeholder="Side a">
+<input class="i2" type="number" id="b" placeholder="Side b">
+<input class="i3" type="number" id="c" placeholder="Side c">
+<br>
+
+<button class="b1" onclick="calculate()">Calculate</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    let a = Number(document.getElementById("a").value);
+    let b = Number(document.getElementById("b").value);
+    let c = Number(document.getElementById("c").value);
+
+    let result = document.getElementById("result");
+
+    if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {
+        result.textContent = "❌ Enter valid side lengths!";
+        return;
+    }
+
+    // Перевірка існування трикутника
+    if (a + b <= c || a + c <= b || b + c <= a) {
+        result.textContent = "❌ Triangle does not exist!";
+        return;
+    }
+
+    let P = a + b + c;
+    let p = P / 2;
+    let s = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+
+    result.innerHTML =
+        "Perimeter: " + P + "<br>" +
+        "Area: " + s.toFixed(2);
+}
+</script>
+
+</body>
+</html>

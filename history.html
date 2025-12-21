@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>History Check</title>
+<link rel="stylesheet" href="./CSS/history.css">
+
+<style>
+    body {
+    margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial; 
+     }
+    input { padding: 6px; font-size: 16px; width: 120px; }
+    button { padding: 8px 14px; font-size: 16px; margin-left: 10px; }
+    #result { margin-top: 20px; font-size: 20px; font-weight: bold; }
+    .container {
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<h2 class="g1">When did the Thirty Years' War start?</h2>
+
+<input class="i1" type="number" id="year" placeholder="Enter year">
+<button class="b1" onclick="checkYear()">Check</button>
+
+<div id="result"></div>
+</div>
+<script>
+function checkYear() {
+    let warYear = Number(document.getElementById("year").value);
+    let result = document.getElementById("result");
+
+    if (isNaN(warYear)) {
+        result.textContent = "❌ Please enter a valid year!";
+        return;
+    }
+
+    if (warYear < 1618) {
+        result.textContent = "Early";
+    } else if (warYear > 1618) {
+        result.textContent = "Late";
+    } else if (warYear === 1618) {
+        result.textContent = "True ✅";
+    } else {
+        result.textContent = "False";
+    }
+}
+</script>
+
+</body>
+</html>

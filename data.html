@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="./CSS/data.css">
+<title>Login Form</title>
+
+<style>
+    body { 
+    margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;
+     }
+    input { padding: 6px; font-size: 16px; margin: 5px 0; width: 200px; }
+    button { padding: 8px 14px; font-size: 16px; margin-top: 10px; }
+    #result { margin-top: 20px; font-size: 20px; font-weight: bold;}
+    .container {
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<div class="contaier">
+<h2 class="g1">Authorization</h2>
+
+<label class="l1">Login:<br>
+<input type="text" id="loginField">
+</label>
+<br>
+
+<label class="l2">Password:<br>
+<input type="password" id="passwordField">
+</label>
+<br>
+
+<button class="b1" onclick="checkLogin()">Log in</button>
+
+<div id="result"></div>
+</div>
+<script>
+function checkLogin() {
+
+    let login = "admin";
+    let password = "pass12345";
+
+    let userLogin = document.getElementById("loginField").value;
+    let userPass = document.getElementById("passwordField").value;
+
+    let result = document.getElementById("result");
+
+    if (userLogin !== login) {
+        result.textContent = "❌ Not correct login";
+        return;
+    }
+
+    if (userPass !== password) {
+        result.textContent = "❌ Not correct password";
+        return;
+    }
+
+    result.textContent = "✅ Welcome admin!";
+}
+</script>
+
+</body>
+</html>

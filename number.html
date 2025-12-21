@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Number canculator</title>
+<link rel="stylesheet" href="./CSS/number.css">
+
+<style>
+    body { 
+    margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;
+      }
+      .contanter {
+        margin: 0 auto;
+        text-align: center;
+      }
+    input { padding: 6px; font-size: 16px; width: 200px; }
+    button { padding: 8px 14px; font-size: 16px; }
+    #result { margin-top: 20px; font-size: 22px; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2 class="g1">Сума парних і непарних цифр</h2>
+
+<input class="i1" type="text" id="number" placeholder="Введіть число">
+<button class="b1" onclick="calculate()">Обчислити</button>
+
+<div id="result"></div>
+</div>
+<script>
+function calculate() {
+    let input = document.getElementById("number").value;
+    let result = document.getElementById("result");
+
+    let evenSum = 0;
+    let oddSum = 0;
+
+    if (input.trim() === "") {
+        result.textContent = "❌ Введіть число!";
+        return;
+    }
+
+    for (let digit of input) {
+        if (digit >= '0' && digit <= '9') {
+            let n = Number(digit);
+
+            if (n % 2 === 0) {
+                evenSum += n;
+            } else {
+                oddSum += n;
+            }
+        }
+    }
+
+    result.innerHTML =
+        "Сума парних цифр: " + evenSum + "<br>" +
+        "Сума непарних цифр: " + oddSum;
+}
+</script>
+
+</body>
+</html>

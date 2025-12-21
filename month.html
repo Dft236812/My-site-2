@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="./CSS/month.css">
+<title>Season Checker</title>
+<style>
+    body {
+    margin: 0;
+    height: 80vh;
+    display: flex;
+    justify-content: center; /* по горизонталі */
+    align-items: center;     /* по вертикалі */
+    font-family: Arial;
+    }
+    input { padding: 6px; font-size: 16px; width: 80px; }
+    button { padding: 8px 14px; font-size: 16px; }
+    #result { margin-top: 20px; font-size: 22px; font-weight: bold;}
+    .container {
+        margin: 0 auto;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+   <div class="container">
+<h2 class="g1">Enter the month you were born</h2>
+
+<label>
+  <input class="i1" type="number" id="month" min="1" max="12">
+</label>
+
+<button class="b1" onclick="checkSeason()">Check season</button>
+
+<div id="result"></div>
+</div>
+<script>
+function checkSeason() {
+    let month = +document.getElementById("month").value;
+    let msg = "";
+
+    switch (month) {
+        case 12:
+        case 1:
+        case 2:
+            msg = "Winter";
+            break;
+
+        case 3:
+        case 4:
+        case 5:
+            msg = "Spring";
+            break;
+
+        case 6:
+        case 7:
+        case 8:
+            msg = "Summer";
+            break;
+
+        case 9:
+        case 10:
+        case 11:
+            msg = "Autumn";
+            break;
+
+        default:
+            msg = "Not a month!";
+    }
+
+    document.getElementById("result").textContent = msg;
+}
+</script>
+
+</body>
+</html>
